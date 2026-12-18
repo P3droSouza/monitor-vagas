@@ -1,0 +1,9 @@
+{"_nota": "Formato documentado da API Jooble (sem chave para capturar uma resposta real). Dados fictícios.",
+ "totalCount": 2,
+ "jobs": [
+  {"title": "Estagiário de TI - Infraestrutura", "location": "Salvador, BA", "snippet": "&nbsp;...suporte a <b>Linux</b> e redes...&nbsp;",
+   "salary": "R$ 1.200", "source": "example.com", "type": "Estágio", "link": "https://br.jooble.org/desc/111", "company": "Exemplo SA",
+   "updated": "2026-12-17T00:00:00.0000000", "id": 111},
+  {"title": "Desenvolvedor Web Júnior", "location": "Remoto", "snippet": "PHP e JavaScript", "salary": "", "source": "example.org",
+   "type": "", "link": "https://br.jooble.org/desc/222", "company": "", "updated": "2026-12-16T00:00:00.0000000", "id": 222}
+ ]}

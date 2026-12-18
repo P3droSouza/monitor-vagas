@@ -6,12 +6,16 @@ from datetime import date
 import httpx
 
 from monitor_vagas.fontes import ChaveAusente, Fonte
+from monitor_vagas.fontes.adzuna import FonteAdzuna
 from monitor_vagas.fontes.arbeitnow import FonteArbeitnow
 from monitor_vagas.fontes.ats import FonteAshby, FonteGreenhouse, FonteLever
+from monitor_vagas.fontes.careerjet import FonteCareerjet
 from monitor_vagas.fontes.github_issues import FonteGitHubIssues
 from monitor_vagas.fontes.hackernews import FonteHackerNews
 from monitor_vagas.fontes.himalayas import FonteHimalayas
 from monitor_vagas.fontes.jobicy import FonteJobicy
+from monitor_vagas.fontes.jooble import FonteJooble
+from monitor_vagas.fontes.jsearch import FonteJSearch
 from monitor_vagas.fontes.remoteok import FonteRemoteOK
 from monitor_vagas.fontes.remotive import FonteRemotive
 from monitor_vagas.fontes.weworkremotely import FonteWeWorkRemotely
@@ -20,6 +24,10 @@ from monitor_vagas.perfil import ConfigFonte, Perfil
 Fabrica = Callable[[ConfigFonte, Mapping[str, str], httpx.Client], Fonte]
 
 FABRICAS: dict[str, Fabrica] = {
+    "jsearch": lambda cfg, env, cli: FonteJSearch(cfg, cli, exigir(env, "RAPIDAPI_KEY")),
+    "adzuna": lambda cfg, env, cli: FonteAdzuna(cfg, cli, exigir(env, "ADZUNA_APP_ID"), exigir(env, "ADZUNA_APP_KEY")),
+    "jooble": lambda cfg, env, cli: FonteJooble(cfg, cli, exigir(env, "JOOBLE_KEY")),
+    "careerjet": lambda cfg, env, cli: FonteCareerjet(cfg, cli, exigir(env, "CAREERJET_KEY")),
     "remotive": lambda cfg, env, cli: FonteRemotive(cfg, cli),
     "himalayas": lambda cfg, env, cli: FonteHimalayas(cfg, cli),
     "jobicy": lambda cfg, env, cli: FonteJobicy(cfg, cli),

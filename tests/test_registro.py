@@ -16,7 +16,7 @@ def test_registro_monta_ativas(perfil):
 def test_registro_pula_inativa_e_fora_do_dia(perfil):
     perfil.fontes["remotive"].ativa = False
     fontes, avisos = montar_fontes(perfil, {}, httpx.Client(), HOJE)
-    assert "remotive" not in {f.nome for f in fontes} and avisos == []
+    assert "remotive" not in {f.nome for f in fontes} and not any("Remotive" in a for a in avisos)
 
 
 def test_registro_avisa_chave_ausente(perfil, monkeypatch):

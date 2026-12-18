@@ -1,0 +1,10 @@
+{"_nota": "Formato documentado da API Careerjet (sem chave para capturar uma resposta real). Dados fictícios.",
+ "type": "JOBS", "hits": 2, "pages": 1,
+ "jobs": [
+  {"title": "Desenvolvedor Back-end Júnior", "company": "Empresa Um", "locations": "Salvador - BA", "date": "Thu, 17 Dec 2026 09:00:00 GMT",
+   "description": "Atuar com <b>APIs REST</b> em Python.", "url": "https://jobviewtrack.com/pt-br/job-1", "salary": "R$ 2.500 por mês",
+   "salary_min": 2500, "salary_max": 2500, "salary_currency_code": "BRL", "salary_type": "M"},
+  {"title": "Estágio em Automação", "company": "", "locations": "Remoto", "date": "Wed, 16 Dec 2026 12:00:00 GMT",
+   "description": "Automação com n8n e scripts.", "url": "https://jobviewtrack.com/pt-br/job-2", "salary": "",
+   "salary_min": null, "salary_max": null, "salary_currency_code": null, "salary_type": null}
+ ]}

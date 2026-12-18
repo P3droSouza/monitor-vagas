@@ -1,0 +1,12 @@
+{"_nota": "Formato documentado da API JSearch (sem chave para capturar uma resposta real). Dados fictícios.",
+ "status": "OK", "request_id": "exemplo",
+ "data": [
+  {"job_id": "abc123==", "employer_name": "Acme Tecnologia", "job_title": "Desenvolvedor Backend Júnior",
+   "job_apply_link": "https://www.example.com/vagas/abc123", "job_description": "Vaga para desenvolvedor backend júnior com Python e PostgreSQL.",
+   "job_is_remote": true, "job_posted_at_datetime_utc": "2026-12-17T12:00:00.000Z", "job_city": "São Paulo", "job_state": "SP",
+   "job_country": "BR", "job_min_salary": 3000, "job_max_salary": 4000, "job_salary_period": "MONTH"},
+  {"job_id": "def456==", "employer_name": "Foo Labs", "job_title": "Junior DevOps Engineer",
+   "job_apply_link": "https://jobs.example.org/foo/456", "job_description": "Linux, Docker and CI pipelines.",
+   "job_is_remote": true, "job_posted_at_datetime_utc": "2026-12-16T08:30:00.000Z", "job_city": null, "job_state": null,
+   "job_country": "US", "job_min_salary": null, "job_max_salary": null, "job_salary_period": null}
+ ]}

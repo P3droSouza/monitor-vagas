@@ -108,3 +108,35 @@ fontes:
     ativa: true
   ashby:
     ativa: true
+  # --- Agregadores com chave (sem a chave, a fonte é pulada e aparece no rodapé do e-mail) ---
+  jsearch:
+    # Cota grátis do RapidAPI: 200 consultas/mês (a OpenWeb Ninja cita 100). Teto usado: 80% de 100 = 80.
+    # 6 consultas x 2 dias/semana (segunda e quinta) x ~4,3 semanas = ~52 consultas/mês.
+    dias_semana: [0, 3]
+    extra:
+      consultas:
+        - {query: estágio desenvolvedor, country: br}
+        - {query: desenvolvedor júnior backend, country: br}
+        - {query: estágio devops, country: br}
+        - {query: junior backend developer remote, country: us, work_from_home: "true"}
+        - {query: junior devops engineer remote, country: us, work_from_home: "true"}
+        - {query: junior python developer remote, country: us, work_from_home: "true"}
+  adzuna:
+    # Limites padrão da chave grátis: 250/dia e 2.500/mês. 4 buscas x 30 dias = 120/mês (5% da cota).
+    buscas: [estágio desenvolvedor, desenvolvedor júnior, estágio ti, devops júnior]
+    extra:
+      paises: [br]
+  jooble:
+    # Desligado: a chave grátis pode ter limite vitalício (relatos de 500 consultas, sem confirmação
+    # oficial). Confira o limite da sua chave em jooble.org/api/about antes de ligar.
+    # Ligado com 3 buscas x 2 dias/semana = ~26 consultas/mês.
+    ativa: false
+    dias_semana: [1, 4]
+    buscas: [estágio desenvolvedor, desenvolvedor júnior, estágio ti]
+    extra:
+      host: br.jooble.org
+  careerjet:
+    # Limite definido no contrato de parceiro (Publisher). 4 buscas por dia.
+    buscas: [estágio desenvolvedor, desenvolvedor júnior, estágio ti, devops júnior]
+    extra:
+      locale: pt_BR
