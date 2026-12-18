@@ -140,3 +140,8 @@ fontes:
     buscas: [estágio desenvolvedor, desenvolvedor júnior, estágio ti, devops júnior]
     extra:
       locale: pt_BR
+  # Alertas que chegam no Gmail. Leitura somente (não marca como lido, não apaga nada).
+  # Crie os alertas nos sites com o mesmo e-mail do GMAIL_USUARIO.
+  gmail_alertas:
+    extra:
+      sites: [linkedin, indeed, glassdoor]

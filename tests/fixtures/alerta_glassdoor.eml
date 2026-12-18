@@ -1,0 +1,32 @@
+From: Glassdoor Jobs <noreply@glassdoor.com>
+To: pedro@example.com
+Subject: Vagas para =?utf-8?q?voc=C3=AA=3A_desenvolvedor_j=C3=BAnior?=
+Date: Thu, 17 Dec 2026 09:00:00 -0300
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8053519538627863500=="
+
+--===============8053519538627863500==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Exemplo de alerta (fixture fictício, sem dados reais). Veja a versão HTML.
+
+--===============8053519538627863500==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><table role=3D"presentation"><tr><td>
+<a href=3D"https://www.glassdoor.com.br/partner/jobListing.htm?pos=3D101&jobL=
+istingId=3D1009000001&src=3Demail&utm_source=3DjobsAlert"><img src=3D"https:/=
+/media.example.com/logo.png" alt=3D"logo"></a>
+</td><td>
+<a href=3D"https://www.glassdoor.com.br/partner/jobListing.htm?pos=3D101&jobL=
+istingId=3D1009000001&src=3Demail&utm_source=3DjobsAlert" style=3D"font-weigh=
+t:bold">Desenvolvedor Back-end Jr</a>
+<p style=3D"margin:0">Empresa Glass =C2=B7 Salvador</p>
+</td></tr></table><p><a href=3D'https://www.example.com/unsubscribe?u=3D1'>Ca=
+ncelar inscri=C3=A7=C3=A3o</a></p></body></html>
+
+--===============8053519538627863500==--

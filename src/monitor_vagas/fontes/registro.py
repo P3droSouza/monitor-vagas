@@ -10,6 +10,7 @@ from monitor_vagas.fontes.adzuna import FonteAdzuna
 from monitor_vagas.fontes.arbeitnow import FonteArbeitnow
 from monitor_vagas.fontes.ats import FonteAshby, FonteGreenhouse, FonteLever
 from monitor_vagas.fontes.careerjet import FonteCareerjet
+from monitor_vagas.fontes.gmail_alertas import FonteGmailAlertas
 from monitor_vagas.fontes.github_issues import FonteGitHubIssues
 from monitor_vagas.fontes.hackernews import FonteHackerNews
 from monitor_vagas.fontes.himalayas import FonteHimalayas
@@ -24,6 +25,7 @@ from monitor_vagas.perfil import ConfigFonte, Perfil
 Fabrica = Callable[[ConfigFonte, Mapping[str, str], httpx.Client], Fonte]
 
 FABRICAS: dict[str, Fabrica] = {
+    "gmail_alertas": lambda cfg, env, cli: _gmail(cfg, env),
     "jsearch": lambda cfg, env, cli: FonteJSearch(cfg, cli, exigir(env, "RAPIDAPI_KEY")),
     "adzuna": lambda cfg, env, cli: FonteAdzuna(cfg, cli, exigir(env, "ADZUNA_APP_ID"), exigir(env, "ADZUNA_APP_KEY")),
     "jooble": lambda cfg, env, cli: FonteJooble(cfg, cli, exigir(env, "JOOBLE_KEY")),
@@ -50,6 +52,11 @@ def exigir(env: Mapping[str, str], variavel: str) -> str:
     if not valor:
         raise ChaveAusente(variavel)
     return valor
+
+
+def _gmail(cfg: ConfigFonte, env: Mapping[str, str]) -> Fonte:
+    senha = exigir(env, "GMAIL_SENHA_APP")
+    return FonteGmailAlertas(cfg, exigir(env, "GMAIL_USUARIO"), senha)
 
 
 def montar_fontes(perfil: Perfil, env: Mapping[str, str], cliente: httpx.Client, hoje: date) -> tuple[list[Fonte], list[str]]:

@@ -1,0 +1,38 @@
+From: Indeed <alert@indeed.com>
+To: pedro@example.com
+Subject: Novas vagas: =?utf-8?q?est=C3=A1gio?= desenvolvedor
+Date: Thu, 17 Dec 2026 09:00:00 -0300
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8273508039007286388=="
+
+--===============8273508039007286388==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Exemplo de alerta (fixture fictício, sem dados reais). Veja a versão HTML.
+
+--===============8273508039007286388==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><table role=3D"presentation"><tr><td>
+<a href=3D"https://br.indeed.com/rc/clk/dl?jk=3Da1b2c3d4e5f60718&from=3Dja&tk=
+=3Dxyz"><img src=3D"https://media.example.com/logo.png" alt=3D"logo"></a>
+</td><td>
+<a href=3D"https://br.indeed.com/rc/clk/dl?jk=3Da1b2c3d4e5f60718&from=3Dja&tk=
+=3Dxyz" style=3D"font-weight:bold">Est=C3=A1gio em Desenvolvimento Web</a>
+<p style=3D"margin:0">Empresa Exemplo</p><p style=3D"margin:0">Salvador, BA</=
+p>
+</td></tr></table><table role=3D"presentation"><tr><td>
+<a href=3D"https://br.indeed.com/rc/clk/dl?jk=3D0f1e2d3c4b5a6978&from=3Dja"><=
+img src=3D"https://media.example.com/logo.png" alt=3D"logo"></a>
+</td><td>
+<a href=3D"https://br.indeed.com/rc/clk/dl?jk=3D0f1e2d3c4b5a6978&from=3Dja" s=
+tyle=3D"font-weight:bold">Desenvolvedor Python J=C3=BAnior</a>
+<p style=3D"margin:0">Outra Empresa</p><p style=3D"margin:0">Remoto</p>
+</td></tr></table><p><a href=3D'https://www.example.com/unsubscribe?u=3D1'>Ca=
+ncelar inscri=C3=A7=C3=A3o</a></p></body></html>
+
+--===============8273508039007286388==--

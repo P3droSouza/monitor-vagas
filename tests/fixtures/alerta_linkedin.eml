@@ -1,0 +1,41 @@
+From: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+To: pedro@example.com
+Subject: Desenvolvedor backend =?utf-8?q?j=C3=BAnior=3A?= 2 novas vagas
+Date: Thu, 17 Dec 2026 09:00:00 -0300
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============6717536490259205778=="
+
+--===============6717536490259205778==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Exemplo de alerta (fixture fictício, sem dados reais). Veja a versão HTML.
+
+--===============6717536490259205778==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><table role=3D"presentation"><tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4100000001/?trackingId=3Da=
+bc%3D%3D&refId=3Dxyz"><img src=3D"https://media.example.com/logo.png" alt=3D"=
+logo"></a>
+</td><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4100000001/?trackingId=3Da=
+bc%3D%3D&refId=3Dxyz" style=3D"font-weight:bold">Desenvolvedor Backend J=C3=
+=BAnior</a>
+<p style=3D"margin:0">Acme Tecnologia =C2=B7 Salvador, Bahia, Brasil (H=C3=AD=
+brido)</p>
+</td></tr></table><table role=3D"presentation"><tr><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4100000002/?trackingId=3Dd=
+ef"><img src=3D"https://media.example.com/logo.png" alt=3D"logo"></a>
+</td><td>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/4100000002/?trackingId=3Dd=
+ef" style=3D"font-weight:bold">Est=C3=A1gio em DevOps</a>
+<p style=3D"margin:0">Foo Labs =C2=B7 Brasil (Remoto)</p>
+</td></tr></table><p><a href=3D"https://www.linkedin.com/comm/jobs/search?key=
+words=3Dbackend">Ver todas as vagas</a></p><p><a href=3D'https://www.example.=
+com/unsubscribe?u=3D1'>Cancelar inscri=C3=A7=C3=A3o</a></p></body></html>
+
+--===============6717536490259205778==--
