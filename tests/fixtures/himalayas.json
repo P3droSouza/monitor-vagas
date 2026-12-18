@@ -1,0 +1,120 @@
+{
+ "jobs": [
+  {
+   "title": "Pessoa Cientista de Dados Júnior",
+   "excerpt": "Sobre a vaga Buscamos um(a) profissional com perfil analítico, colaborativo e interesse em atuar com modelagem estatística e ciência de dados, apoiando o time de Cientistas de Dados no desenvolvimento de soluções orientadas ao negócio.",
+   "companyName": "BRQ",
+   "companySlug": "brq",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Entry-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Brazil"
+   ],
+   "timezoneRestrictions": [
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "categories": [
+    "Data-Scientist",
+    "Data-Analyst",
+    "Statistical-Analyst"
+   ],
+   "parentCategories": [
+    "Data Science"
+   ],
+   "description": "<h3>Sobre a vaga</h3><p>Buscamos um(a) profissional com perfil analítico, colaborativo e interesse em atuar com modelagem estatística e ciência de dados, apoiando o time de Cientistas de Dados no desenvolvimento de soluções orientadas ao negócio. A posição envolve participação em projetos ponta a ponta, desde o entendimento da demanda até a construção e acompanhamento dos modelos desenvolvidos.</p><h3>Responsabilidades</h3><ul><li><ul>\n<li>Apoiar o time de Cientistas de Dados nas demandas de modelagem estatística e análise de dados;</li>\n<li>Traduzir necessidades de negócio em soluções analíticas e produtos de dados;</li>\n<li>Organizar, estruturar e documentar projetos de ponta a ponta;</li>",
+   "pubDate": 1797623837,
+   "expiryDate": 1802807836,
+   "applicationLink": "https://himalayas.app/companies/brq/jobs/pessoa-cientista-de-dados-junior",
+   "guid": "https://himalayas.app/companies/brq/jobs/pessoa-cientista-de-dados-junior"
+  },
+  {
+   "title": "Analista de Suporte | Júnior (14108)",
+   "excerpt": "Vaga 100% remota Aqui a gente conecta o mundo Sensedia é uma multinacional brasileira provedora de plataforma de gerenciamento de APIs, governança de agentes e soluções de integração, além de serviços profissionais.",
+   "companyName": "Sensedia",
+   "companySlug": "sensedia",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Entry-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Brazil"
+   ],
+   "timezoneRestrictions": [
+    -5,
+    -4,
+    -3,
+    -2
+   ],
+   "categories": [
+    "Technical-Support-Specialist",
+    "Support-Analyst",
+    "IT-Support-Specialist",
+    "Customer-Support-Specialist"
+   ],
+   "parentCategories": [
+    "Customer Service",
+    "Operations"
+   ],
+   "description": "<p><strong><img></strong></p><h3>Vaga 100% remota</h3><h3>Aqui a gente conecta o mundo</h3><p><a href=\"https://himalayas.app/companies/sensedia\">Sensedia</a> é uma multinacional brasileira provedora de plataforma de gerenciamento de APIs, governança de agentes e soluções de integração, além de serviços profissionais. A companhia impulsiona a transformação digital de grandes empresas habilitando arquiteturas mais ágeis, modernas e escaláveis, possibilitando assim que seus clientes ofereçam produtos e experiências digitais a todo o seu ecossistema.</p><p>Trabalhar aqui é pertencer a uma cultura plural, descontraída e inovadora. É para quem tem coragem de ir além, pensar e agir fora da caixa. P",
+   "pubDate": 1797448429,
+   "expiryDate": 1802632429,
+   "applicationLink": "https://himalayas.app/companies/sensedia/jobs/analista-de-suporte-junior-14108",
+   "guid": "https://himalayas.app/companies/sensedia/jobs/analista-de-suporte-junior-14108"
+  },
+  {
+   "title": "AI Engineer Junior – IA Generativa y Desarrollo de Agentes",
+   "excerpt": "buscamos un/a AI Engineer Junior con interés en Inteligencia Artificial Generativa, modelos de lenguaje y desarrollo de agentes para incorporarse a nuestro equipo de Data & IA.",
+   "companyName": "TECDATA ENGINEERING",
+   "companySlug": "tecdata-engineering",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": null,
+   "maxSalary": null,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Entry-level"
+   ],
+   "currency": null,
+   "locationRestrictions": [
+    "Spain"
+   ],
+   "timezoneRestrictions": [
+    0,
+    1
+   ],
+   "categories": [
+    "AI-Engineer",
+    "Generative-AI-Engineer",
+    "Machine-Learning-Engineer",
+    "Software-Engineer"
+   ],
+   "parentCategories": [
+    "Data Science",
+    "Developer"
+   ],
+   "description": "<p>buscamos un/a <strong>AI Engineer Junior</strong> con interés en Inteligencia Artificial Generativa, modelos de lenguaje y desarrollo de agentes para incorporarse a nuestro equipo de Data &amp; IA.</p><p>Participarás en proyectos de clientes y en iniciativas internas de innovación, colaborando en el desarrollo de soluciones basadas en LLM, sistemas RAG, automatización y agentes inteligentes.</p><p>Trabajarás junto a perfiles senior que te acompañarán en tu crecimiento técnico, permitiéndote ganar autonomía progresivamente y participar en proyectos reales de IA.</p><h3>¿Cuáles serán tus responsabilidades?</h3><ul>\n<li>Desarrollar componentes en Python e integrar APIs de modelos de IA.</li>",
+   "pubDate": 1797468028,
+   "expiryDate": 1802652027,
+   "applicationLink": "https://himalayas.app/companies/tecdata-engineering/jobs/ai-engineer-junior-ia-generativa-y-desarrollo-de-agentes",
+   "guid": "https://himalayas.app/companies/tecdata-engineering/jobs/ai-engineer-junior-ia-generativa-y-desarrollo-de-agentes"
+  }
+ ],
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 3
+}

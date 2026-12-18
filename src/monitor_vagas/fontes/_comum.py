@@ -100,3 +100,21 @@ def interpretar_salario(texto: str | None) -> Salario | None:
     else:
         periodo = "mes"
     return Salario(minimo=valores[0], maximo=valores[1] if len(valores) > 1 else None, moeda=moeda, periodo=periodo)
+
+
+_PERIODOS = {"hour": "hora", "hourly": "hora", "month": "mes", "monthly": "mes",
+             "year": "ano", "yearly": "ano", "annual": "ano", "annually": "ano"}
+
+
+def salario_de_campos(minimo, maximo, moeda: str | None, periodo: str | None) -> Salario | None:
+    """Salário vindo de campos separados (APIs que já estruturam min/max/moeda/período)."""
+    valores = [float(v) if v not in (None, "", 0, "0") else None for v in (minimo, maximo)]
+    per = _PERIODOS.get((periodo or "annual").strip().lower())
+    if not any(valores) or not moeda or per is None:
+        return None
+    return Salario(minimo=valores[0], maximo=valores[1], moeda=moeda.upper(), periodo=per)
+
+
+def busca_casa(texto: str, buscas: list[str]) -> bool:
+    """Alguma busca tem todas as palavras presentes no texto (para fontes sem busca no servidor)."""
+    return any(all(contem_termo(texto, palavra) for palavra in b.split()) for b in buscas)

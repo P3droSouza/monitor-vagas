@@ -71,3 +71,14 @@ fontes:
     ativa: true
     extra:
       categorias: [software-development, devops]   # 1 consulta por categoria; a API pede no máx. 4/dia
+  himalayas:
+    buscas: [backend, devops, python, java, software engineer, developer, estágio, desenvolvedor]
+    extra:
+      parametros: {seniority: Entry-level}
+  jobicy:
+    ativa: true   # 2 consultas: níveis entry-level/junior e tipo internship
+  remoteok:
+    # sem busca no servidor: vale a vaga cujo título/tags tenham todas as palavras de alguma busca
+    buscas: [python, java, backend, devops, linux, docker, junior, intern, sysadmin]
+  arbeitnow:
+    ativa: true   # só vagas remotas; a maioria é da Alemanha

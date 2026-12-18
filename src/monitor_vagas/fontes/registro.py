@@ -6,6 +6,10 @@ from datetime import date
 import httpx
 
 from monitor_vagas.fontes import ChaveAusente, Fonte
+from monitor_vagas.fontes.arbeitnow import FonteArbeitnow
+from monitor_vagas.fontes.himalayas import FonteHimalayas
+from monitor_vagas.fontes.jobicy import FonteJobicy
+from monitor_vagas.fontes.remoteok import FonteRemoteOK
 from monitor_vagas.fontes.remotive import FonteRemotive
 from monitor_vagas.perfil import ConfigFonte, Perfil
 
@@ -13,6 +17,10 @@ Fabrica = Callable[[ConfigFonte, Mapping[str, str], httpx.Client], Fonte]
 
 FABRICAS: dict[str, Fabrica] = {
     "remotive": lambda cfg, env, cli: FonteRemotive(cfg, cli),
+    "himalayas": lambda cfg, env, cli: FonteHimalayas(cfg, cli),
+    "jobicy": lambda cfg, env, cli: FonteJobicy(cfg, cli),
+    "remoteok": lambda cfg, env, cli: FonteRemoteOK(cfg, cli),
+    "arbeitnow": lambda cfg, env, cli: FonteArbeitnow(cfg, cli),
 }
 
 

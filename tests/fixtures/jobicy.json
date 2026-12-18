@@ -1,0 +1,94 @@
+{
+ "jobCount": 3,
+ "nextCursor": null,
+ "hasMore": false,
+ "jobs": [
+  {
+   "id": 169715,
+   "url": "https://jobicy.com/jobs/169715-software-engineering-internship-remote-vehicle-assistance-rva",
+   "jobSlug": "169715-software-engineering-internship-remote-vehicle-assistance-rva",
+   "jobTitle": "Software Engineering Internship, Remote Vehicle Assistance (RVA)",
+   "companySlug": "motional",
+   "companyName": "Motional",
+   "companyLogo": "",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Internship"
+   ],
+   "jobTypeSlugs": [
+    "internship"
+   ],
+   "jobLevelSlugs": [
+    "entry-level",
+    "junior"
+   ],
+   "jobGeo": "Singapore",
+   "jobLevel": "Entry-Level, Junior",
+   "jobExcerpt": "The Remote Vehicle Assistance (RVA) Intern will help design and develop software that enables remote human operators to assist autonomous vehicles and overcome gaps in the Operational Design Domain (ODD) for expanded operations. This role involves working across onboard autonomous vehicle systems (perception, planning, and control) as well as low-latency networking and video pipelines to&hellip;",
+   "jobDescription": "<p>The Remote Vehicle Assistance (RVA) Intern will help design and develop software that enables remote human operators to assist autonomous vehicles and overcome gaps in the Operational Design Domain (ODD) for expanded operations. This role involves working across onboard autonomous vehicle systems (perception, planning, and control) as well as low-latency networking and video pipelines to transmit sensor and semantic data out of the vehicle.</p>\n<h3><strong>Responsibilities</strong></h3>\n<ul>\n<li>Contribute to software that enables Remote Vehicle Assistance capabilities, primarily in C++ and other languages as needed</li>\n<li>Support development of low-latency video encoding, network commu",
+   "pubDate": "2026-12-18T08:01:06+00:00",
+   "expiryDate": "2027-01-17T23:59:59+00:00"
+  },
+  {
+   "id": 169508,
+   "url": "https://jobicy.com/jobs/169508-freelance-tiktok-account-setup-assistant",
+   "jobSlug": "169508-freelance-tiktok-account-setup-assistant",
+   "jobTitle": "Freelance TikTok Account Setup Assistant",
+   "companySlug": "tokportal",
+   "companyName": "TokPortal",
+   "companyLogo": "",
+   "jobIndustry": [
+    "Admin & Virtual Assistance"
+   ],
+   "jobType": [
+    "Contract"
+   ],
+   "jobTypeSlugs": [
+    "contract"
+   ],
+   "jobLevelSlugs": [
+    "entry-level"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Entry-Level",
+   "jobExcerpt": "TokPortal is looking for US residents to set up TikTok accounts for client projects. This is remote freelance work you do on your phone. You don’t need an audience or previous social media experience. You won’t be filming videos or posting on your personal account.What a project involvesRead the brief and check the fee before&hellip;",
+   "jobDescription": "<div>TokPortal is looking for US residents to set up TikTok accounts for client projects. This is remote freelance work you do on your phone. You don’t need an audience or previous social media experience. You won’t be filming videos or posting on your personal account.<br><br>What a project involves<br><br>Read the brief and check the fee before accepting. Only take a project when you can start right away. Create the client’s account using the supplied details and submit it for review within one hour. If a verification step blocks you, report it in the app.<br><br>Over three days, record your screen during assigned sessions. Follow the topic list in the brief, search for clips, watch them, ",
+   "pubDate": "2026-12-17T02:55:45+00:00",
+   "expiryDate": "2027-01-16T23:59:59+00:00"
+  },
+  {
+   "id": 155499,
+   "url": "https://jobicy.com/jobs/155499-supply-chain-coordinator-coach",
+   "jobSlug": "155499-supply-chain-coordinator-coach",
+   "jobTitle": "Supply Chain Coordinator Coach",
+   "companySlug": "coursecareers",
+   "companyName": "CourseCareers",
+   "companyLogo": "",
+   "jobIndustry": [
+    "Education & E-learning"
+   ],
+   "jobType": [
+    "Part-Time"
+   ],
+   "jobTypeSlugs": [
+    "part-time"
+   ],
+   "jobLevelSlugs": [
+    "entry-level",
+    "junior"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Entry-Level, Junior",
+   "jobExcerpt": "Part-Time Career Coach (Flexible, Paid Workshop + Upside) About CourseCareers CourseCareers is an online education platform that helps people launch new careers without a college degree or prior experience. We work with industry professionals to create job-focused courses that teach practical, employer-aligned skills in technology, business, trades, and operations. Our students are career changers looking&hellip;",
+   "jobDescription": "<h3>Part-Time Career Coach (Flexible, Paid Workshop + Upside)</h3>\n<h3>About CourseCareers</h3>\n<p>CourseCareers is an online education platform that helps people launch new careers <strong>without a college degree or prior experience</strong>.</p>\n<p>We work with industry professionals to create job-focused courses that teach practical, employer-aligned skills in technology, business, trades, and operations. Our students are career changers looking for realistic, entry-level opportunities — and coaching helps bridge the gap between coursework and landing the job.</p>\n</p>\n<h3>About the Role</h3>\n<p>We’re looking for <strong>part-time Career Coaches</strong> to support students through live ",
+   "pubDate": "2026-12-17T02:42:11+00:00",
+   "expiryDate": "2027-01-17T23:59:59+00:00",
+   "salaryMin": 50,
+   "salaryMax": 1000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "monthly"
+  }
+ ]
+}
