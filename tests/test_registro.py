@@ -38,3 +38,11 @@ def test_registro_preenche_buscas_padrao(perfil):
     fontes, _ = montar_fontes(perfil, {}, httpx.Client(), HOJE)
     remotive = next(f for f in fontes if f.nome == "remotive")
     assert remotive.config.buscas == perfil.buscas_pt + perfil.buscas_en
+
+
+def test_registro_ats_recebe_termos_e_empresas(perfil):
+    fontes, _ = montar_fontes(perfil, {}, httpx.Client(), HOJE)
+    gh = next(f for f in fontes if f.nome == "greenhouse")
+    assert gh.termos == perfil.termos_area + perfil.termos_nivel
+    assert "nubank" in gh.config.extra["empresas"]["greenhouse"]
+    assert {"lever", "ashby"} <= {f.nome for f in fontes}

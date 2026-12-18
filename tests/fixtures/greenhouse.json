@@ -1,0 +1,136 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8912839002",
+   "internal_job_id": 6565509002,
+   "location": {
+    "name": "São Paulo, Brazil"
+   },
+   "id": 8912839002,
+   "updated_at": "2026-10-23T17:13:15-04:00",
+   "requisition_id": "99000388",
+   "title": "Associate Data Engineer",
+   "company_name": "Wildlife Studios",
+   "first_published": "2026-10-23T17:13:15-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;We are looking for a talented Associate Data Engineer to join Wildlife’s Operations team in São Paulo, Brazil.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;Sitting at the intersection of business strategy, technology, and execution, our Operations organization spans Finance, Corporate Development, People, and Legal. We&#39;re on a mission to transform these functions into an AI-native operation, fundamentally rethinking how work gets done.&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;This is where you come in. You will play a critical role in driving this transformation, sitting at the center of the AI revolution within our business. You will design, build, and maintain the data pipelines, AI-powered workflows, and automation systems that replace manual processes, unlock new capabilities, and enable our teams to operate at a whole new level of scale and efficiency.&lt;/span&gt;&lt;/p&gt;\n&lt;h1&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;&lt;strong&gt;What you&#39;ll do&lt;/strong&gt;&lt;/span&gt;&lt;/h1&gt;\n&lt;ul&gt;\n&lt;li style=&quot;font-size: 12pt;&quot;&gt;&lt;span style=&quot;font-size: 12pt;&quot;&gt;Build &amp;amp; Maintain Pipelines: Design, develop, and optimize data pipelines and integration scripts using Databricks, SQL, Python, and Git to automate workflows across the entire Operations team.&lt;/span&gt;&lt;/li&gt;\n&lt;li style=&quot",
+   "departments": [
+    {
+     "id": 4074147002,
+     "name": "FP&A",
+     "child_ids": [],
+     "parent_id": 4099908002
+    }
+   ],
+   "offices": [
+    {
+     "id": 4051835002,
+     "name": "Brazil",
+     "location": null,
+     "child_ids": [
+      4022893002,
+      4080670002
+     ],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8912839002/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8631628002",
+   "internal_job_id": 6447334002,
+   "location": {
+    "name": "São Paulo"
+   },
+   "id": 8631628002,
+   "updated_at": "2026-11-23T13:56:45-05:00",
+   "requisition_id": "99000287 / 99000289 / 99000382 / 99000386 / 99000384",
+   "title": "Creative Strategy Intern ",
+   "company_name": "Wildlife Studios",
+   "first_published": "2026-07-13T13:58:56-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;h1&gt;&lt;strong&gt;Creative Strategy Intern — Wildlife&lt;/strong&gt;&lt;/h1&gt;\n&lt;p&gt;We are looking for a Creative Strategy Intern to join the Creative Strategy team at Wildlife. This is a role for someone at the start of their career who is curious about markets, excited by data, and wants to learn how strategic reads turn into creative decisions that drive performance at scale.&lt;/p&gt;\n&lt;p&gt;You will support the creative strategy for one or more of our games, working closely with experienced Creative Strategists, Product Marketing Managers, and our in-house Studio team. You will learn how we decide what gets produced, why, for whom, and how we measure if it worked — and you will contribute to that process from day one.&lt;/p&gt;\n&lt;p&gt;The team operates on a core conviction: AI is now a method of work, not a tool on the side. We are structuring data, briefing, ideation, and analytics to run with AI as substrate. You will learn to use AI to multiply your output, feed structured signal into the system, and start building the judgment to curate what comes out.&lt;/p&gt;\n&lt;h2&gt;&amp;nbsp;&lt;/h2&gt;\n&lt;h2&gt;&lt;strong&gt;What you&#39;ll do&lt;/strong&gt;&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;You will help maintain a continuous read of competitors, market trends, and network behavior across TikTok, Meta, and others, learning to turn that read into inputs for briefs and decisions. You will get hands-on with intelligence tools like Sensor Tower and internal data to",
+   "departments": [
+    {
+     "id": 4122902002,
+     "name": "Social Media",
+     "child_ids": [],
+     "parent_id": 4074130002
+    }
+   ],
+   "offices": [
+    {
+     "id": 4022893002,
+     "name": "BRA São Paulo",
+     "location": "São Paulo, São Paulo, Brazil",
+     "child_ids": [],
+     "parent_id": 4051835002
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8631628002/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://job-boards.greenhouse.io/wildlifestudios/jobs/8908816002",
+   "internal_job_id": 6568989002,
+   "location": {
+    "name": "São Paulo"
+   },
+   "id": 8908816002,
+   "updated_at": "2026-12-11T08:33:06-05:00",
+   "requisition_id": "99000396",
+   "title": "Accounting and Reporting Manager",
+   "company_name": "Wildlife Studios",
+   "first_published": "2026-10-26T09:53:58-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;p&gt;&lt;strong&gt;About the Role&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;We&#39;re looking for a talented and passionate Accounting &amp;amp; Reporting manager to lead the Accounting team in our Controllership structure, responsible for the record-to-reporting cycle. This position owns the delivery of the monthly financial close up to the reporting of the consolidated financial statements on-time and with quality, contributing to the accuracy, reliability, and continuous improvement of Wildlife&#39;s financial reporting.&lt;br&gt;In our dynamic context, having strong and scalable accounting and reporting processes is critical. In this role, you will lead the team through technological innovation to incorporate automation and AI into the accounting &amp;amp; reporting process to reduce lead times, while increasing output quality and expanding the team’s capacity.&amp;nbsp;&lt;br&gt;You will work closely with FP&amp;amp;A, Tax, Treasury, and other operations and business teams to ensure proper accounting treatment of complex transactions, playing an alignment role and giving visibility in advance of consequential items to financial reporting stakeholders to avoid surprises. This role requires a strong sense of ownership, sound judgment to navigate trade-offs between accuracy, timelines, and business needs, and the ability to bring different stakeholders to alignment when priorities compete.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What You&#39;ll Do&lt;/str",
+   "departments": [
+    {
+     "id": 4099908002,
+     "name": "Operations",
+     "child_ids": [
+      4092571002,
+      4074147002,
+      4042923002,
+      4117888002,
+      4092575002,
+      4092570002,
+      4117889002,
+      4099909002,
+      4074146002,
+      4074152002,
+      4113047002,
+      4042933002,
+      4075140002,
+      4042928002
+     ],
+     "parent_id": null
+    }
+   ],
+   "offices": [
+    {
+     "id": 4051835002,
+     "name": "Brazil",
+     "location": null,
+     "child_ids": [
+      4022893002,
+      4080670002
+     ],
+     "parent_id": null
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8908816002/ai_opt_out"
+  }
+ ],
+ "meta": {
+  "total": 3
+ }
+}

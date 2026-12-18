@@ -12,7 +12,7 @@ from monitor_vagas.texto import contem_termo
 
 USER_AGENT = "monitor-vagas/1.0"
 _BLOCOS = ["p", "div", "li", "br", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "ul", "ol"]
-_INCLUSIVOS = ["worldwide", "anywhere", "latam", "latin america", "south america", "americas", "brazil", "brasil", "global"]
+_INCLUSIVOS = ["worldwide", "anywhere", "latam", "latin america", "south america", "americas", "amer", "brazil", "brasil", "global"]
 
 
 def cliente_http() -> httpx.Client:

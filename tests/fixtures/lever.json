@@ -1,0 +1,59 @@
+[
+ {
+  "categories": {
+   "commitment": "Full-time",
+   "department": "Research & Development",
+   "location": "Turkey",
+   "team": "Product",
+   "allLocations": [
+    "Turkey"
+   ]
+  },
+  "createdAt": 1797446217080,
+  "descriptionPlain": "This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a (Senior) Product Manager - Platform & Risk (f/m/x) based in Turkey.\nWe are looking for an experienced Product Manager to lead the strategy and roadmap for platform performance, cybersecurity, technical risk, and AI-enabled software development. In this highly technical role, you will work closely with engineering, security, product teams, and leadership to make digital platforms faster, safer, and more resilient. You will translate complex technical challenges into clear product priorities and measurable business outcomes. Your work will span infrastructure reliability, security improvements, risk mitigation, and AI-assisted development workflows. By balancing customer experience, engineering efficiency, cost, and security, you will help shape the foundations of a high-performing digital marketplace. This is an opportunity to drive meaningful technical innovation within a collaborative, autonomous, remote-first environment.\n",
+  "id": "0a11f5ec-b2e1-4643-a2eb-08bdbf3e7994",
+  "text": "(Senior) Product Manager - Platform & Risk (f/m/x)",
+  "country": "TR",
+  "workplaceType": "remote",
+  "hostedUrl": "https://jobs.lever.co/jobgether/0a11f5ec-b2e1-4643-a2eb-08bdbf3e7994",
+  "applyUrl": "https://jobs.lever.co/jobgether/0a11f5ec-b2e1-4643-a2eb-08bdbf3e7994/apply"
+ },
+ {
+  "categories": {
+   "commitment": "Contract",
+   "department": "Security & IT",
+   "location": "Brazil",
+   "team": "IT",
+   "allLocations": [
+    "Brazil"
+   ]
+  },
+  "createdAt": 1797394206255,
+  "descriptionPlain": "This position is listed on behalf of a partner company, which manages all applications and next steps. Our partner is looking for a Senior QA Engineer (Desktop and Web) – Contractor based in Brazil.\nWe are seeking an experienced Senior QA Engineer to strengthen a pool of quality engineering professionals supporting remote, international software development projects. In this role, you will take ownership of the testing strategy, independently design test plans and cases, and combine hands-on functional testing with test automation. You will work closely with experienced engineering teams and communicate directly with international clients in English. The position requires strong initiative, technical judgment, and the ability to manage testing activities independently in a fully remote environment. You will help ensure the reliability, security, and quality of desktop and web applications while contributing to projects with varying scopes and timelines. This is a project-based contractor opportunity, with assignments depending on client needs and pipeline availability.\n",
+  "id": "34ef85fc-69e2-4f5c-afc6-771c77ff7550",
+  "text": "[Contractor] Senior QA Engineer (Desktop and Web)",
+  "country": "BR",
+  "workplaceType": "remote",
+  "hostedUrl": "https://jobs.lever.co/jobgether/34ef85fc-69e2-4f5c-afc6-771c77ff7550",
+  "applyUrl": "https://jobs.lever.co/jobgether/34ef85fc-69e2-4f5c-afc6-771c77ff7550/apply"
+ },
+ {
+  "categories": {
+   "commitment": "Contract",
+   "department": "Customer Success",
+   "location": "Brazil",
+   "team": "Support",
+   "allLocations": [
+    "Brazil"
+   ]
+  },
+  "createdAt": 1797504414714,
+  "descriptionPlain": "This position is listed on behalf of a partner company, who manages all applications and next steps. Our partner is looking for a L2 Technical Support Consultant (Fluent English) based in Brazil.\nJoin a remote, international technical support environment where your troubleshooting expertise will help customers overcome complex hardware and software challenges. In this role, you will provide advanced technical assistance across multiple communication channels, investigate system issues, and ensure that customer concerns are handled efficiently. You will work with Windows and Linux environments, analyze system logs, and collaborate with internal teams to resolve technical incidents. The position offers opportunities to expand your technical knowledge while contributing to reliable service delivery. If you are analytical, customer-focused, and comfortable navigating command-line tools, this role offers an opportunity to make a meaningful impact in a multicultural team.\n",
+  "id": "455e06f7-65ff-44b0-9c06-ec1540240a91",
+  "text": "(Fluent English) L2 Technical Support Consultant",
+  "country": "BR",
+  "workplaceType": "remote",
+  "hostedUrl": "https://jobs.lever.co/jobgether/455e06f7-65ff-44b0-9c06-ec1540240a91",
+  "applyUrl": "https://jobs.lever.co/jobgether/455e06f7-65ff-44b0-9c06-ec1540240a91/apply"
+ }
+]

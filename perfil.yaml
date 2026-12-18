@@ -89,3 +89,22 @@ fontes:
   github:
     extra:
       repositorios: [backend-br/vagas, frontendbr/vagas, devfsa/vagas]
+  # Páginas de carreira (Greenhouse, Lever, Ashby). Só entram vagas cujo título tenha um termo
+  # de termos_area ou termos_nivel. Para acrescentar uma empresa, abra a página de vagas dela e
+  # copie o último trecho da URL, por exemplo:
+  #   boards.greenhouse.io/nubank      -> greenhouse: nubank
+  #   jobs.lever.co/jobgether          -> lever: jobgether
+  #   jobs.ashbyhq.com/n8n             -> ashby: n8n
+  ats:
+    extra:
+      empresas:
+        greenhouse: [nubank, quintoandar, stone, vtex, ebanx, wildlifestudios, inter, c6bank, gympass, rdstation,
+                     gitlab, canonical, cloudflare, elastic, mongodb, datadog, vercel, twilio, okta, remote]
+        lever: [jobgether, kavak, yuno, binance, veeva, olx]
+        ashby: [n8n, supabase, posthog, linear, notion, ramp, resend, sentry, replit, modal, airbyte, clerk, zapier]
+  greenhouse:
+    ativa: true
+  lever:
+    ativa: true
+  ashby:
+    ativa: true

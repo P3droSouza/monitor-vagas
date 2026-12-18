@@ -10,9 +10,9 @@ RESTRICOES = [
     "us only", "usa only", "u.s. only", "eu only", "uk only", "europe only", "canada only",
     "must be based in", "must reside in", "must be located in", "only candidates in", "us-based only",
 ]
-EXCECOES_RESTRICAO = ["brazil", "brasil", "latam", "latin america", "south america", "americas"]
+EXCECOES_RESTRICAO = ["brazil", "brasil", "latam", "latin america", "south america", "americas", "amer"]
 REMOTO = ["remote", "remoto", "remota", "home office", "100% remoto", "anywhere", "worldwide", "teletrabalho"]
-INTERNACIONAL = ["latam", "latin america", "south america", "americas", "worldwide", "anywhere", "global"]
+INTERNACIONAL = ["latam", "latin america", "south america", "americas", "amer", "worldwide", "anywhere", "global"]
 BRASIL = ["brasil", "brazil"]
 HIBRIDO = ["hibrido", "hibrida", "hybrid"]
 PRESENCIAL = ["presencial", "on-site", "onsite", "on site", "in-office", "in office"]

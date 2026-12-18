@@ -7,6 +7,7 @@ import httpx
 
 from monitor_vagas.fontes import ChaveAusente, Fonte
 from monitor_vagas.fontes.arbeitnow import FonteArbeitnow
+from monitor_vagas.fontes.ats import FonteAshby, FonteGreenhouse, FonteLever
 from monitor_vagas.fontes.github_issues import FonteGitHubIssues
 from monitor_vagas.fontes.hackernews import FonteHackerNews
 from monitor_vagas.fontes.himalayas import FonteHimalayas
@@ -26,8 +27,14 @@ FABRICAS: dict[str, Fabrica] = {
     "arbeitnow": lambda cfg, env, cli: FonteArbeitnow(cfg, cli),
     "weworkremotely": lambda cfg, env, cli: FonteWeWorkRemotely(cfg, cli),
     "hackernews": lambda cfg, env, cli: FonteHackerNews(cfg, cli),
+    "greenhouse": lambda cfg, env, cli: FonteGreenhouse(cfg, cli),
+    "lever": lambda cfg, env, cli: FonteLever(cfg, cli),
+    "ashby": lambda cfg, env, cli: FonteAshby(cfg, cli),
     "github": lambda cfg, env, cli: FonteGitHubIssues(cfg, cli, (env.get("GITHUB_TOKEN") or "").strip() or None),
 }
+
+
+ATS = {"greenhouse", "lever", "ashby"}
 
 
 def exigir(env: Mapping[str, str], variavel: str) -> str:
@@ -43,11 +50,17 @@ def montar_fontes(perfil: Perfil, env: Mapping[str, str], cliente: httpx.Client,
     for nome, config in perfil.fontes.items():
         if not config.ativa or (config.dias_semana and hoje.weekday() not in config.dias_semana):
             continue
+        if nome == "ats":
+            continue  # só guarda a lista de empresas usada por greenhouse/lever/ashby
         fabrica = FABRICAS.get(nome)
         if fabrica is None:
             avisos.append(f"{nome.capitalize()}: fonte desconhecida")
             continue
-        config = config.model_copy(update={"buscas": config.buscas or perfil.buscas_pt + perfil.buscas_en})
+        extra = {**config.extra}
+        if nome in ATS:  # fontes que trazem todas as vagas da empresa: filtrar pelo título
+            extra.setdefault("termos_titulo", perfil.termos_area + perfil.termos_nivel)
+            extra.setdefault("empresas", perfil.fontes.get("ats", ConfigFonte()).extra.get("empresas", {}))
+        config = config.model_copy(update={"buscas": config.buscas or perfil.buscas_pt + perfil.buscas_en, "extra": extra})
         try:
             fontes.append(fabrica(config, env, cliente))
         except ChaveAusente as erro:

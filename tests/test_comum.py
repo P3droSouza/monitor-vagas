@@ -37,3 +37,7 @@ def test_html_para_texto():
 def test_unicos_mantem_ordem():
     a, b, c = vaga(id_fonte="1"), vaga(id_fonte="2"), vaga(id_fonte="1", titulo="outra")
     assert unicos([a, b, c]) == [a, b]
+
+
+def test_local_exterior_amer_inclui_brasil():
+    assert local_exterior("Remote, AMER") == "Remote, AMER"
