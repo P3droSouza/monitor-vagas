@@ -20,6 +20,9 @@ from tests.conftest import vaga
     (dict(local="Recife, PE", modalidade="presencial"), Grupo.DESCARTAR),
     (dict(local=""), Grupo.A_CONFERIR),
     (dict(local="Salvador, BA"), Grupo.A_CONFERIR),
+    (dict(local="USA, Canada only", modalidade="remoto"), Grupo.DESCARTAR),
+    (dict(local="Americas only", modalidade="remoto"), Grupo.EXTERIOR_REMOTO),
+    (dict(local="South America only", modalidade="remoto"), Grupo.EXTERIOR_REMOTO),
 ])
 def test_classificar_grupo(kw, grupo, perfil):
     assert classificar_grupo(vaga(**kw), perfil) == grupo

@@ -1,6 +1,7 @@
 """Leitura e validação do perfil.yaml."""
 
 from pathlib import Path
+from typing import Any
 
 import yaml
 from pydantic import BaseModel
@@ -16,6 +17,13 @@ class Pesos(BaseModel):
     local: dict[str, int]
     experiencia: int
     tecnologia_fora: int
+
+
+class ConfigFonte(BaseModel):
+    ativa: bool = True
+    buscas: list[str] | None = None        # sem valor: usa buscas_pt + buscas_en
+    dias_semana: list[int] | None = None   # 0 = segunda; sem valor: todo dia
+    extra: dict[str, Any] = {}
 
 
 class Perfil(BaseModel):
@@ -36,6 +44,7 @@ class Perfil(BaseModel):
     pesos: Pesos
     buscas_pt: list[str]
     buscas_en: list[str]
+    fontes: dict[str, ConfigFonte] = {}
 
 
 def carregar_perfil(caminho: Path = Path("perfil.yaml")) -> Perfil:

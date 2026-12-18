@@ -63,3 +63,11 @@ pesos:
 # Buscas usadas pelas fontes que não definem as próprias
 buscas_pt: [estágio backend, estágio desenvolvedor, estágio devops, desenvolvedor júnior, backend júnior]
 buscas_en: [junior backend developer, junior devops engineer, junior python developer, junior java developer, entry level software engineer]
+
+# Fontes de vagas. "ativa: false" desliga; "dias_semana" (0 = segunda) limita os dias
+# (útil para fontes com cota); "buscas" substitui buscas_pt + buscas_en.
+fontes:
+  remotive:
+    ativa: true
+    extra:
+      categorias: [software-development, devops]   # 1 consulta por categoria; a API pede no máx. 4/dia

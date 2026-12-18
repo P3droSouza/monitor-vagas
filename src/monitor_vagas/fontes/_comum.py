@@ -1,0 +1,102 @@
+"""Utilidades compartilhadas pelas fontes."""
+
+import re
+from collections.abc import Iterable
+from datetime import UTC, datetime
+
+import httpx
+from bs4 import BeautifulSoup
+
+from monitor_vagas.modelos import Salario, Vaga
+from monitor_vagas.texto import contem_termo
+
+USER_AGENT = "monitor-vagas/1.0"
+_BLOCOS = ["p", "div", "li", "br", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "ul", "ol"]
+_INCLUSIVOS = ["worldwide", "anywhere", "latam", "latin america", "south america", "americas", "brazil", "brasil", "global"]
+
+
+def cliente_http() -> httpx.Client:
+    return httpx.Client(timeout=30, headers={"User-Agent": USER_AGENT}, follow_redirects=True)
+
+
+def html_para_texto(html: str | None) -> str | None:
+    if html is None:
+        return None
+    sopa = BeautifulSoup(html, "html.parser")
+    for tag in sopa.find_all(_BLOCOS):
+        tag.insert_after("\n")
+    linhas = (linha.strip() for linha in sopa.get_text().splitlines())
+    return "\n".join(l for l in linhas if l)
+
+
+def unicos(vagas: Iterable[Vaga]) -> list[Vaga]:
+    vistos: set[str] = set()
+    saida: list[Vaga] = []
+    for v in vagas:
+        if v.chave() not in vistos:
+            vistos.add(v.chave())
+            saida.append(v)
+    return saida
+
+
+def data_utc(valor: str | int | float | None) -> datetime | None:
+    """ISO 8601 (com ou sem fuso) ou timestamp Unix -> datetime com fuso UTC."""
+    if valor in (None, ""):
+        return None
+    if isinstance(valor, (int, float)):
+        return datetime.fromtimestamp(valor, tz=UTC)
+    d = datetime.fromisoformat(str(valor).replace("Z", "+00:00"))
+    return d if d.tzinfo else d.replace(tzinfo=UTC)
+
+
+def dentro_da_janela(vaga: Vaga, desde: datetime) -> bool:
+    return vaga.publicada_em is None or vaga.publicada_em >= desde
+
+
+def local_exterior(local: str | None) -> str:
+    """Local de vaga remota internacional; marca 'only' quando a região não inclui o Brasil."""
+    local = (local or "").strip()
+    if not local:
+        return "Remote"
+    if any(contem_termo(local, t) for t in _INCLUSIVOS) or contem_termo(local, "only"):
+        return local
+    return f"{local} only"
+
+
+_MOEDAS = [("R$", "BRL"), ("€", "EUR"), ("£", "GBP"), ("$", "USD")]
+_NUMERO = re.compile(r"(\d+(?:[.,]\d+)*)\s*([kK])?")
+
+
+def _numero(bruto: str, mil: bool) -> float:
+    if mil:
+        return float(bruto.replace(",", ".")) * 1000
+    if "." in bruto and "," in bruto:
+        decimal = "," if bruto.rfind(",") > bruto.rfind(".") else "."
+        milhar = "." if decimal == "," else ","
+        return float(bruto.replace(milhar, "").replace(decimal, "."))
+    for sep in (",", "."):
+        if sep in bruto:
+            depois = bruto.split(sep)[-1]
+            return float(bruto.replace(sep, "")) if len(depois) == 3 else float(bruto.replace(sep, "."))
+    return float(bruto)
+
+
+def interpretar_salario(texto: str | None) -> Salario | None:
+    """Converte textos como '$75k - $95k', '$14/hour' ou 'R$ 1.800,00' em Salario."""
+    if not texto:
+        return None
+    moeda = next((codigo for simbolo, codigo in _MOEDAS if simbolo in texto), None)
+    numeros = [(m.group(1), bool(m.group(2))) for m in _NUMERO.finditer(texto)]
+    if moeda is None or not numeros:
+        return None
+    valores = [_numero(b, k) for b, k in numeros[:2]]
+    baixo = texto.lower()
+    if re.search(r"hour|/hr\b|hora", baixo):
+        periodo = "hora"
+    elif re.search(r"month|m[eê]s|mensal", baixo):
+        periodo = "mes"
+    elif re.search(r"year|annual|ano|anual", baixo) or (moeda != "BRL" and (any(k for _, k in numeros) or valores[0] >= 15000)):
+        periodo = "ano"
+    else:
+        periodo = "mes"
+    return Salario(minimo=valores[0], maximo=valores[1] if len(valores) > 1 else None, moeda=moeda, periodo=periodo)

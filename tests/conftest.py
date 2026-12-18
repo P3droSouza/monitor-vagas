@@ -24,3 +24,12 @@ def vaga(**kw) -> Vaga:
     kw.setdefault("titulo", "Dev Jr")
     kw.setdefault("links", ["u"])
     return Vaga(**kw)
+
+
+def cfg(**kw):
+    from monitor_vagas.perfil import ConfigFonte
+    return ConfigFonte(**kw)
+
+
+def fixture_bytes(nome: str) -> bytes:
+    return (FIXTURES / nome).read_bytes()

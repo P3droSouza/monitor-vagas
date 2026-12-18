@@ -10,9 +10,9 @@ RESTRICOES = [
     "us only", "usa only", "u.s. only", "eu only", "uk only", "europe only", "canada only",
     "must be based in", "must reside in", "must be located in", "only candidates in", "us-based only",
 ]
-EXCECOES_RESTRICAO = ["brazil", "brasil", "latam", "latin america"]
+EXCECOES_RESTRICAO = ["brazil", "brasil", "latam", "latin america", "south america", "americas"]
 REMOTO = ["remote", "remoto", "remota", "home office", "100% remoto", "anywhere", "worldwide", "teletrabalho"]
-INTERNACIONAL = ["latam", "latin america", "americas", "worldwide", "anywhere", "global"]
+INTERNACIONAL = ["latam", "latin america", "south america", "americas", "worldwide", "anywhere", "global"]
 BRASIL = ["brasil", "brazil"]
 HIBRIDO = ["hibrido", "hibrida", "hybrid"]
 PRESENCIAL = ["presencial", "on-site", "onsite", "on site", "in-office", "in office"]
@@ -39,7 +39,9 @@ def classificar_grupo(vaga: Vaga, perfil: Perfil) -> Grupo:
     local_titulo = f"{vaga.local} {vaga.titulo}"
     tudo = f"{vaga.local} {vaga.descricao or ''}"
 
-    if _algum(tudo, RESTRICOES) and not _algum(tudo, EXCECOES_RESTRICAO):
+    # "X only" no campo de local é restrição de país, salvo quando X inclui o Brasil
+    restrito = _algum(tudo, RESTRICOES) or contem_termo(vaga.local, "only")
+    if restrito and not _algum(tudo, EXCECOES_RESTRICAO):
         return Grupo.DESCARTAR
 
     remoto = vaga.modalidade == "remoto" or _algum(local_titulo, REMOTO)
