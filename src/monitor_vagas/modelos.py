@@ -40,6 +40,7 @@ class Vaga(BaseModel):
     descricao: str | None = None
     links: list[str]
     publicada_em: datetime | None = None
+    chaves_fundidas: list[str] = []  # chaves de outras fontes fundidas nesta pela deduplicação
 
     def chave(self) -> str:
         if self.id_fonte:
