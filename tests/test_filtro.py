@@ -33,3 +33,9 @@ def test_descarta(kw, motivo, perfil):
 def test_passa(kw, perfil):
     aprovadas, _ = filtrar([vaga(**kw)], perfil)
     assert len(aprovadas) == 1
+
+
+def test_cargo_de_chefia_e_descartado(perfil):
+    from monitor_vagas.filtro import filtrar
+    aprovadas, motivos = filtrar([vaga(titulo="Chief Java Software Engineer"), vaga(titulo="Director of Engineering")], perfil)
+    assert aprovadas == [] and motivos["nivel"] == 2

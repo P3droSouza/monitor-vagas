@@ -10,7 +10,7 @@ nota_minima_email: 35
 max_vagas_email: 40
 
 # Descartam a vaga quando aparecem no TÍTULO
-niveis_proibidos: [pleno, senior, sênior, sr, lead, staff, principal, especialista, mid-level, mid level, ii, iii, tech lead, head, manager, gerente, coordenador]
+niveis_proibidos: [pleno, senior, sênior, sr, lead, staff, principal, especialista, mid-level, mid level, ii, iii, tech lead, head, manager, gerente, coordenador, chief, director, diretor, vp]
 termos_suporte: [suporte, support, help desk, helpdesk, service desk]
 
 # Somam pontos quando aparecem no TÍTULO
