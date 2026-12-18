@@ -1,0 +1,132 @@
+[
+ {
+  "number": 12508,
+  "title": "[Remoto] Estágio em Engenharia de IA · Python na hsnlabs",
+  "html_url": "https://github.com/backend-br/vagas/issues/12508",
+  "state": "open",
+  "created_at": "2026-12-09T18:59:28Z",
+  "updated_at": "2026-12-09T18:59:40Z",
+  "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **Estagiário(a) em Engenharia de IA** para atuar 100% remotamente apoiando a equipe técnica na construção de protótipos em sandbox, servidores MCP privados, scripts Python e suítes automatizadas de testes e observabilidade de agentes em produção.\n\n**O que você vai fazer na prática:**\n- Apoiar engenheiros na construção de protótipos em sandbox e integrações backend via protocolo MCP.\n- Desenvolver scripts, APIs e fluxos assíncronos em Python com foco em código limpo e testável.\n- Estruturar suítes automatizadas de testes e observabilidade para validar integrações antes de cada deploy.\n\n### Requisitos\n\n**Obrigatórios:**\n- Graduação em andamento em Ciência da Computação, Engenharia, Sistemas de Informação ou áreas exatas.\n- Base sólida em Python, Git e consumo de APIs REST.\n- Projetos práticos publicados no GitHub usando Python, automações ou integração com APIs de LLMs.\n\n**Diferenciais:**\n- Conhecim",
+  "labels": [
+   {
+    "name": "Estagiário"
+   },
+   {
+    "name": "Python"
+   },
+   {
+    "name": "Remoto"
+   },
+   {
+    "name": "Testes automatizados"
+   },
+   {
+    "name": "SQL"
+   },
+   {
+    "name": "Git"
+   },
+   {
+    "name": "Docker"
+   },
+   {
+    "name": "Contrato"
+   },
+   {
+    "name": "verificada"
+   },
+   {
+    "name": "FastAPI"
+   },
+   {
+    "name": "LangChain"
+   }
+  ]
+ },
+ {
+  "number": 12507,
+  "title": "[Recife - Híbrido] AI Engineer Jr. · Python & AI Agents na hsnlabs",
+  "html_url": "https://github.com/backend-br/vagas/issues/12507",
+  "state": "open",
+  "created_at": "2026-12-09T18:59:26Z",
+  "updated_at": "2026-12-09T21:13:43Z",
+  "body": "### Sobre a empresa\n\nA hsnlabs é uma empresa de engenharia especializada em adoção e governança de Agentic AI, focada em colocar agentes autônomos em produção sobre ERPs legados, APIs internas e bancos corporativos. Nossa engenharia já impactou mais de 100 mil colaboradores corporativos e superou 1 milhão de interações em produção desde 2023.\n\n### Site da empresa\n\nhttps://hsnlabs.ai\n\n### Descrição da vaga\n\nBuscamos **AI Engineer Jr. · AI Agents** para atuar diretamente com o Founder e CPTO em projetos da hsnlabs e alocação em clientes parceiros construindo Headless Agents, servidores MCP privados, integrações com ERPs corporativos e suítes automatizadas de avaliação.\n\n**O que você vai construir nos primeiros 90 dias:**\n- Desenvolver servidores MCP privados e conectores tipados em Python integrando LLMs a APIs REST, filas assíncronas e bancos SQL corporativos.\n- Implementar fluxos agênticos como máquinas de estado finitas com LangGraph, separando regra determinística em código da decisão probabilística do modelo.\n- Estruturar testes automatizados e suítes de evals para medir regressões, taxa de erro, latência e consumo de tokens antes de cada deploy.\n- Investigar logs de produção, i",
+  "labels": [
+   {
+    "name": "PJ"
+   },
+   {
+    "name": "Júnior"
+   },
+   {
+    "name": "Python"
+   },
+   {
+    "name": "Testes automatizados"
+   },
+   {
+    "name": "PostgreSQL"
+   },
+   {
+    "name": "SQL"
+   },
+   {
+    "name": "Git"
+   },
+   {
+    "name": "Docker"
+   },
+   {
+    "name": "Híbrido"
+   },
+   {
+    "name": "verificada"
+   },
+   {
+    "name": "FastAPI"
+   },
+   {
+    "name": "LangChain"
+   }
+  ]
+ },
+ {
+  "number": 12511,
+  "title": "[Remoto] Co-founder Técnico Backend (Concurso - R$ 30.000 + equity) - Stealth",
+  "html_url": "https://github.com/backend-br/vagas/issues/12511",
+  "state": "open",
+  "created_at": "2026-12-15T22:26:10Z",
+  "updated_at": "2026-12-15T22:26:23Z",
+  "body": "### Sobre a empresa\n\nStartup em stealth, sediada no Brasil, que está construindo um time de agentes de IA para creators e empresas, com founders que já fundaram um unicórnio. Estamos escolhendo nosso co-founder técnico por meio de um concurso.\n\n### Site da empresa\n\nhttps://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6xixixu1z1xar/0819h2sRW-U6cRBFRhU3uwBobY66XxeuLsNFCFBWK_c\n\n### Descrição da vaga\n\n# Prêmio: R$ 30.000 + equity\n\nConcurso para escolher o co-founder técnico de uma startup em stealth de agentes de IA para creators e empresas, com founders que já fundaram um unicórnio. Remoto.\n\n**Buscamos** quem já construiu um time de agentes de IA que diagnostica perfis, prevê quais roteiros vão performar, cria e edita conteúdo só por conversa e publica em várias plataformas, melhorando a cada ciclo.\n\nO co-founder técnico será responsável pela arquitetura e pelo desenvolvimento do backend e dos agentes de IA: orquestração de agentes, integrações com modelos de linguagem, pipelines de conteúdo e publicação multiplataforma.\n\n**Inscrições até 21/12/2026.**\n\n## 👉 [Todas as informações do concurso e inscrição](https://muse.ai/s/concurso-agentes-de-ia-pagina-publica-xjh6xixixu1z1xar/08",
+  "labels": [
+   {
+    "name": "PJ"
+   },
+   {
+    "name": "Remoto"
+   },
+   {
+    "name": "Especialista"
+   },
+   {
+    "name": "Contrato"
+   },
+   {
+    "name": "verificada"
+   }
+  ]
+ },
+ {
+  "number": 12502,
+  "title": "fix: Quote the date placeholder so GitHub loads the job forms.",
+  "html_url": "https://github.com/backend-br/vagas/pull/12502",
+  "state": "closed",
+  "created_at": "2026-11-30T19:37:40Z",
+  "updated_at": "2026-11-30T19:37:59Z",
+  "body": "The `valid-through` placeholder `2026-12-31` was unquoted, so YAML parsed it as a date. GitHub rejected both job forms with \"YAML syntax error: Tried to load unspecified class: Date.\", leaving only \"Report a security vulnerability\" under New issue. Quoting it makes it a string.",
+  "labels": [],
+  "pull_request": {
+   "html_url": "https://github.com/backend-br/vagas/pull/12502"
+  }
+ }
+]

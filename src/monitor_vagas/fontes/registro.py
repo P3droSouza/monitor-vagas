@@ -7,6 +7,7 @@ import httpx
 
 from monitor_vagas.fontes import ChaveAusente, Fonte
 from monitor_vagas.fontes.arbeitnow import FonteArbeitnow
+from monitor_vagas.fontes.github_issues import FonteGitHubIssues
 from monitor_vagas.fontes.hackernews import FonteHackerNews
 from monitor_vagas.fontes.himalayas import FonteHimalayas
 from monitor_vagas.fontes.jobicy import FonteJobicy
@@ -25,6 +26,7 @@ FABRICAS: dict[str, Fabrica] = {
     "arbeitnow": lambda cfg, env, cli: FonteArbeitnow(cfg, cli),
     "weworkremotely": lambda cfg, env, cli: FonteWeWorkRemotely(cfg, cli),
     "hackernews": lambda cfg, env, cli: FonteHackerNews(cfg, cli),
+    "github": lambda cfg, env, cli: FonteGitHubIssues(cfg, cli, (env.get("GITHUB_TOKEN") or "").strip() or None),
 }
 
 

@@ -86,3 +86,6 @@ fontes:
     ativa: true   # feeds RSS: back-end, devops/sysadmin, full-stack
   hackernews:
     ativa: true   # thread mensal "Ask HN: Who is hiring?"
+  github:
+    extra:
+      repositorios: [backend-br/vagas, frontendbr/vagas, devfsa/vagas]
