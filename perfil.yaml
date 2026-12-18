@@ -82,3 +82,7 @@ fontes:
     buscas: [python, java, backend, devops, linux, docker, junior, intern, sysadmin]
   arbeitnow:
     ativa: true   # só vagas remotas; a maioria é da Alemanha
+  weworkremotely:
+    ativa: true   # feeds RSS: back-end, devops/sysadmin, full-stack
+  hackernews:
+    ativa: true   # thread mensal "Ask HN: Who is hiring?"
