@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>{{ assunto }}</title></head>
+<body style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 680px; margin: 0 auto; padding: 16px;">
+  <h1 style="font-size: 20px;">{{ assunto }}</h1>
+  {% for secao in secoes %}
+  <h2 style="font-size: 16px; border-bottom: 2px solid #d0d7de; padding-bottom: 4px; margin-top: 28px;">{{ secao.rotulo }}</h2>
+    {% for item in secao.itens %}
+  <div style="margin: 14px 0; padding: 10px 12px; border-left: 4px solid {{ '#2e7d32' if item.nota >= 70 else '#9aa5b1' }}; background: #f6f8fa;">
+    <div><strong>[{{ item.nota }}] {{ item.titulo }}</strong>{% if item.resto %} · {{ item.resto }}{% endif %}</div>
+    {% if item.somou %}<div>✅ {{ item.somou }}</div>{% endif %}
+    {% if item.tirou %}<div>➖ {{ item.tirou }}</div>{% endif %}
+    {% if item.alertas %}<div>⚠️ {{ item.alertas }}</div>{% endif %}
+    {% for link in item.links %}
+    <div><a href="{{ link.url }}">{{ 'Ver vaga' if loop.first else 'Outra fonte' }}</a>{% if link.via %} <span style="color:#616e7c;">(via {{ link.via }})</span>{% endif %}</div>
+    {% endfor %}
+  </div>
+    {% endfor %}
+  {% endfor %}
+  <hr style="margin-top: 28px;">
+  <p style="color: #616e7c; font-size: 13px;">
+    Coletadas: {{ coletadas }} · Enviadas: {{ total }}{% if descartes %} · Descartadas: {{ descartes }}{% endif %}
+    {% if falhas %}<br>Fontes com problema: {{ falhas | join("; ") }}{% endif %}
+  </p>
+</body>
+</html>

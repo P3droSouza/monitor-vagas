@@ -1,0 +1,29 @@
+{{ assunto }}
+{% for secao in secoes %}
+
+{{ secao.rotulo }}
+{% for item in secao.itens %}
+
+[{{ item.nota }}] {{ item.cabecalho }}
+{% if item.somou %}
+     ✅ {{ item.somou }}
+{% endif %}
+{% if item.tirou %}
+     ➖ {{ item.tirou }}
+{% endif %}
+{% if item.alertas %}
+     ⚠️ {{ item.alertas }}
+{% endif %}
+{% for link in item.links %}
+     → {{ link.url }}{% if link.via %} (via {{ link.via }}){% endif %}
+
+{% endfor %}
+{% endfor %}
+{% endfor %}
+
+—
+Coletadas: {{ coletadas }} · Enviadas: {{ total }}{% if descartes %} · Descartadas: {{ descartes }}{% endif %}
+
+{% if falhas %}
+Fontes com problema: {{ falhas | join("; ") }}
+{% endif %}

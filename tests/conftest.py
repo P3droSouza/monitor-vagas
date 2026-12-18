@@ -33,3 +33,21 @@ def cfg(**kw):
 
 def fixture_bytes(nome: str) -> bytes:
     return (FIXTURES / nome).read_bytes()
+
+
+def av(grupo, nota: int, **kw_vaga):
+    from monitor_vagas.modelos import Avaliacao, VagaAvaliada
+    return VagaAvaliada(vaga=vaga(**kw_vaga), avaliacao=Avaliacao(nota=nota, grupo=grupo, somou=[], tirou=[], alertas=[]))
+
+
+class FonteFalsa:
+    def __init__(self, vagas=None, erro: Exception | None = None, nome: str = "Falsa"):
+        self.vagas, self.erro, self.nome = list(vagas or []), erro, nome
+
+    def coletar(self, desde):
+        if self.erro:
+            raise self.erro
+        return list(self.vagas)
+
+
+VAGA_BOA = vaga(fonte="f", id_fonte="1", titulo="Junior Backend Developer", local="Worldwide", descricao="python docker")
