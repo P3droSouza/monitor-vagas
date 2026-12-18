@@ -1,0 +1,65 @@
+# Perfil de busca do Monitor de Vagas.
+# Edite à vontade: tudo aqui é lido a cada execução. Termos são comparados
+# sem acento, sem diferença de maiúsculas e como palavra inteira.
+
+avaliador: regras          # único valor aceito na v1
+cidade: salvador           # híbrido/presencial só nesta cidade
+formatura: "2027-06"       # avisa quando a vaga exige formatura depois disso
+salario_minimo_brl: 1000   # por mês; vaga sem salário passa, marcada
+nota_minima_email: 35
+max_vagas_email: 40
+
+# Descartam a vaga quando aparecem no TÍTULO
+niveis_proibidos: [pleno, senior, sênior, sr, lead, staff, principal, especialista, mid-level, mid level, ii, iii, tech lead, head, manager, gerente, coordenador]
+termos_suporte: [suporte, support, help desk, helpdesk, service desk]
+
+# Somam pontos quando aparecem no TÍTULO
+termos_area: [backend, back-end, back end, devops, infra, infraestrutura, infrastructure, sre, automação, automation, python, java, web, api, cloud, plataforma, platform]
+termos_nivel: [estágio, estagio, estagiário, estagiária, intern, internship, trainee, júnior, junior, jr, entry level, entry-level, new grad, graduate]
+
+# Somam pontos quando aparecem no título ou na descrição (rótulo: sinônimos)
+habilidades_principais:
+  Python: [python]
+  Java/Spring Boot: [java, spring boot, spring]
+  PostgreSQL: [postgresql, postgres]
+  Docker: [docker]
+  Linux: [linux]
+  Nginx: [nginx]
+
+habilidades_bonus:
+  JavaScript: [javascript, js, node.js, nodejs]
+  n8n: [n8n]
+  Segurança: [hardening, ssl, firewall, segurança da informação]
+  Cloudflare: [cloudflare]
+  Shell Script: [shell script, shell, bash]
+  SQL: [sql]
+  Git: [git]
+  REST/API: [rest api, api rest, restful]   # sem "rest" sozinho
+
+# Tiram pontos quando aparecem no TÍTULO (uma penalidade por vaga)
+tecnologias_fora: [php, .net, c#, ios, android, react native, flutter, salesforce, sap, data scientist, cientista de dados, golang, ruby, delphi, cobol, abap]
+
+# Expressões regulares (já sem acento) que indicam experiência acima de 2 anos
+termos_experiencia:
+  - '([3-9]|1[0-9])\+?\s*(anos|years)'
+  - 'minimo de ([3-9]|1[0-9]) anos'
+  - 'at least ([3-9]|1[0-9]) years'
+
+pesos:
+  area: 20
+  nivel: 10
+  principal: 8
+  principal_max: 32
+  bonus: 3
+  bonus_max: 12
+  local:
+    exterior_remoto: 26
+    brasil_remoto: 20
+    salvador_hibrido: 12
+    salvador_presencial: 6
+  experiencia: -25
+  tecnologia_fora: -20
+
+# Buscas usadas pelas fontes que não definem as próprias
+buscas_pt: [estágio backend, estágio desenvolvedor, estágio devops, desenvolvedor júnior, backend júnior]
+buscas_en: [junior backend developer, junior devops engineer, junior python developer, junior java developer, entry level software engineer]

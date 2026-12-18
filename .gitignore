@@ -1,1 +1,7 @@
 .superpowers/
+.env
+__pycache__/
+.venv/
+saida/
+*.egg-info/
+.pytest_cache/
