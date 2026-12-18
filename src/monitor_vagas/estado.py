@@ -31,10 +31,9 @@ def salvar_estado(estado: Estado, caminho: Path) -> None:
 
 
 def inicio_da_janela(estado: Estado, agora: datetime) -> datetime:
-    limite = agora - JANELA_MAXIMA
-    if estado.ultima_execucao is None or estado.ultima_execucao < limite:
-        return limite
-    return estado.ultima_execucao
+    """Sempre olha 3 dias para trás. As vagas já vistas evitam repetição; assim uma fonte que falhou
+    num dia, ou uma vaga indexada com atraso pelo agregador, ainda é coletada nos dias seguintes."""
+    return agora - JANELA_MAXIMA
 
 
 def registrar(estado: Estado, vagas: list[Vaga], hoje: date) -> Estado:

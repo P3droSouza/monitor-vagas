@@ -2,11 +2,10 @@
 
 import xml.etree.ElementTree as ET
 from datetime import datetime
-from email.utils import parsedate_to_datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import dentro_da_janela, html_para_texto, local_exterior, unicos
+from monitor_vagas.fontes._comum import data_rfc2822, construir, dentro_da_janela, html_para_texto, local_exterior, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -43,7 +42,7 @@ class FonteWeWorkRemotely:
             modalidade="remoto",
             descricao=html_para_texto(_texto(item, "description")),
             links=[link],
-            publicada_em=parsedate_to_datetime(data) if data else None,
+            publicada_em=data_rfc2822(data),
         )
 
     def coletar(self, desde: datetime) -> list[Vaga]:
@@ -52,5 +51,5 @@ class FonteWeWorkRemotely:
             resposta = self.cliente.get(url)
             resposta.raise_for_status()
             raiz = ET.fromstring(resposta.content)
-            vagas += [self._vaga(item) for item in raiz.iter("item")]
+            vagas += construir(raiz.iter("item"), self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

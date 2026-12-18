@@ -6,7 +6,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, html_para_texto, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, html_para_texto, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 from monitor_vagas.texto import contem_termo
@@ -84,11 +84,7 @@ class FonteHackerNews:
                   "numericFilters": f"created_at_i>{int(desde.timestamp())}"}
         resposta = self.cliente.get(URL, params=params)
         resposta.raise_for_status()
-        vagas = []
-        for h in resposta.json().get("hits", []):
-            if h.get("parent_id") != thread:
-                continue  # respostas a outros comentários
-            vaga = interpretar_comentario_hn(h.get("comment_text") or "", int(h["objectID"]), data_utc(h.get("created_at")))
-            if vaga:
-                vagas.append(vaga)
+        nivel_1 = [h for h in resposta.json().get("hits", []) if h.get("parent_id") == thread]  # sem respostas
+        vagas = construir(nivel_1, lambda h: interpretar_comentario_hn(
+            h.get("comment_text") or "", int(h["objectID"]), data_utc(h.get("created_at"))), self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

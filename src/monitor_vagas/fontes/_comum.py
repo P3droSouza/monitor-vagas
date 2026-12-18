@@ -1,8 +1,10 @@
 """Utilidades compartilhadas pelas fontes."""
 
+import logging
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 
 import httpx
 from bs4 import BeautifulSoup
@@ -10,6 +12,7 @@ from bs4 import BeautifulSoup
 from monitor_vagas.modelos import Salario, Vaga
 from monitor_vagas.texto import contem_termo
 
+log = logging.getLogger(__name__)
 USER_AGENT = "monitor-vagas/1.0"
 _BLOCOS = ["p", "div", "li", "br", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "ul", "ol"]
 _INCLUSIVOS = ["worldwide", "anywhere", "latam", "latin america", "south america", "americas", "amer", "brazil", "brasil", "global"]
@@ -27,6 +30,22 @@ def html_para_texto(html: str | None) -> str | None:
         tag.insert_after("\n")
     linhas = (linha.strip() for linha in sopa.get_text().splitlines())
     return "\n".join(l for l in linhas if l)
+
+
+def construir(itens: Iterable, montar: Callable[[object], Vaga | None], fonte: str) -> list[Vaga]:
+    """Monta as vagas uma a uma; um item malformado é pulado (e contado no log) sem derrubar a fonte."""
+    vagas, pulados = [], 0
+    for item in itens or []:
+        try:
+            vaga = montar(item)
+        except Exception:  # noqa: BLE001 - formato inesperado num item não pode derrubar os outros
+            pulados += 1
+            continue
+        if vaga is not None:
+            vagas.append(vaga)
+    if pulados:
+        log.warning("%s: %d item(ns) com formato inesperado foram pulados", fonte, pulados)
+    return vagas
 
 
 def unicos(vagas: Iterable[Vaga]) -> list[Vaga]:
@@ -49,15 +68,37 @@ def data_utc(valor: str | int | float | None) -> datetime | None:
     return d if d.tzinfo else d.replace(tzinfo=UTC)
 
 
+def data_rfc2822(valor: str | None) -> datetime | None:
+    """Data de e-mail/RSS ('Thu, 17 Dec 2026 09:00:00 -0300') sempre com fuso; inválida vira None."""
+    if not valor:
+        return None
+    try:
+        d = parsedate_to_datetime(valor)
+    except (TypeError, ValueError, IndexError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=UTC)  # '-0000' volta sem fuso
+
+
 def dentro_da_janela(vaga: Vaga, desde: datetime) -> bool:
-    return vaga.publicada_em is None or vaga.publicada_em >= desde
+    if vaga.publicada_em is None:
+        return True
+    publicada = vaga.publicada_em if vaga.publicada_em.tzinfo else vaga.publicada_em.replace(tzinfo=UTC)
+    return publicada >= desde
+
+
+_SEM_REGIAO = re.compile(r"(?i)fully|100\s*%|remote|remoto|remota|distributed|friendly|first|work from home|home based|wfh|[-–/,()]")
 
 
 def local_exterior(local: str | None) -> str:
-    """Local de vaga remota internacional; marca 'only' quando a região não inclui o Brasil."""
+    """Local de vaga remota internacional; marca 'only' quando a região não inclui o Brasil.
+
+    Um local sem região nenhuma ('Remote', 'Fully Remote') fica como está: na dúvida, a vaga passa.
+    """
     local = (local or "").strip()
     if not local:
         return "Remote"
+    if not _SEM_REGIAO.sub("", local).strip():
+        return local
     if any(contem_termo(local, t) for t in _INCLUSIVOS) or contem_termo(local, "only"):
         return local
     return f"{local} only"
@@ -82,7 +123,14 @@ def _numero(bruto: str, mil: bool) -> float:
 
 
 def interpretar_salario(texto: str | None) -> Salario | None:
-    """Converte textos como '$75k - $95k', '$14/hour' ou 'R$ 1.800,00' em Salario."""
+    """Converte textos como '$75k - $95k', '$14/hour' ou 'R$ 1.800,00' em Salario (None se não entender)."""
+    try:
+        return _interpretar_salario(texto)
+    except ValueError:
+        return None
+
+
+def _interpretar_salario(texto: str | None) -> Salario | None:
     if not texto:
         return None
     moeda = next((codigo for simbolo, codigo in _MOEDAS if simbolo in texto), None)

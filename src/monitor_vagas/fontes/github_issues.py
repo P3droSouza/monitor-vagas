@@ -5,7 +5,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 from monitor_vagas.texto import contem_termo, normalizar
@@ -71,5 +71,5 @@ class FonteGitHubIssues:
             params = {"state": "open", "since": desde.isoformat(), "per_page": 100, "sort": "created", "direction": "desc"}
             resposta = self.cliente.get(API.format(repo=repo), params=params, headers=cabecalhos)
             resposta.raise_for_status()
-            vagas += [self._vaga(repo, i) for i in resposta.json() if "pull_request" not in i]
+            vagas += construir([i for i in resposta.json() if "pull_request" not in i], lambda i, r=repo: self._vaga(r, i), self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

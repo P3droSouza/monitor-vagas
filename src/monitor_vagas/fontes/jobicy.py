@@ -7,7 +7,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, html_para_texto, local_exterior, salario_de_campos, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, html_para_texto, local_exterior, salario_de_campos, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -41,5 +41,5 @@ class FonteJobicy:
         for consulta in self.config.extra.get("consultas", CONSULTAS_PADRAO):
             resposta = self.cliente.get(URL, params={"count": 100, **consulta})
             resposta.raise_for_status()
-            vagas += [self._vaga(j) for j in resposta.json().get("jobs", [])]
+            vagas += construir(resposta.json().get("jobs"), self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

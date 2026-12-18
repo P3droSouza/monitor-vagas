@@ -86,8 +86,10 @@ def montar_email(avaliadas: list[VagaAvaliada], coletadas: int, descartes: Count
     boas = [va for va in avaliadas if va.avaliacao.nota >= perfil.nota_minima_email and va.avaliacao.grupo in ORDEM]
     if not boas:
         return None
-    boas.sort(key=lambda va: (ORDEM.index(va.avaliacao.grupo), -va.avaliacao.nota))
-    boas = boas[: perfil.max_vagas_email]
+    # o limite escolhe as de maior nota (de qualquer seção); depois agrupa por localização
+    boas.sort(key=lambda va: -va.avaliacao.nota)
+    fora = max(0, len(boas) - perfil.max_vagas_email)
+    boas = sorted(boas[: perfil.max_vagas_email], key=lambda va: (ORDEM.index(va.avaliacao.grupo), -va.avaliacao.nota))
 
     secoes = []
     for grupo in ORDEM:
@@ -105,6 +107,8 @@ def montar_email(avaliadas: list[VagaAvaliada], coletadas: int, descartes: Count
         "total": n,
         "descartes": ", ".join(f"{ROTULO_DESCARTE.get(k, k)}: {c}" for k, c in descartes.most_common() if c),
         "falhas": falhas,
+        "fora": fora,
+        "limite": perfil.max_vagas_email,
     }
     return Resumo(
         assunto=assunto,

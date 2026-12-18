@@ -9,7 +9,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, html_para_texto, interpretar_salario, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, html_para_texto, interpretar_salario, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -52,5 +52,5 @@ class FonteJooble:
             resposta = self.cliente.post(f"https://{host}/api/{self.chave}",
                                          json={"keywords": busca, "location": self.config.extra.get("local", ""), "page": "1"})
             resposta.raise_for_status()
-            vagas += [self._vaga(j) for j in resposta.json().get("jobs") or []]
+            vagas += construir(resposta.json().get("jobs"), self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

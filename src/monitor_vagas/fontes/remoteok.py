@@ -8,7 +8,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import busca_casa, data_utc, dentro_da_janela, html_para_texto, local_exterior, salario_de_campos, unicos
+from monitor_vagas.fontes._comum import construir, busca_casa, data_utc, dentro_da_janela, html_para_texto, local_exterior, salario_de_campos, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -44,11 +44,7 @@ class FonteRemoteOK:
         resposta = self.cliente.get(URL)
         resposta.raise_for_status()
         buscas = self.config.buscas or []
-        vagas = []
-        for j in resposta.json():
-            if not isinstance(j, dict) or "position" not in j:
-                continue  # aviso legal / metadados
-            texto = f"{j['position']} {' '.join(j.get('tags') or [])}"
-            if busca_casa(texto, buscas):
-                vagas.append(self._vaga(j))
+        itens = [j for j in resposta.json() if isinstance(j, dict) and "position" in j]  # 1º item: aviso legal
+        casam = [j for j in itens if busca_casa(f"{j['position']} {' '.join(map(str, j.get('tags') or []))}", buscas)]
+        vagas = construir(casam, self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

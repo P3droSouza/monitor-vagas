@@ -15,11 +15,6 @@ def test_janela_limitada_a_3_dias():
     assert inicio_da_janela(e, agora) == agora - timedelta(days=3)
 
 
-def test_janela_desde_ultima_execucao():
-    agora = datetime(2026, 12, 18, 10, tzinfo=UTC)
-    e = Estado(ultima_execucao=agora - timedelta(days=1), vistas={})
-    assert inicio_da_janela(e, agora) == agora - timedelta(days=1)
-
 
 def test_registrar_poda_90_dias():
     e = Estado(ultima_execucao=None, vistas={"velha": date(2026, 9, 1), "nova": date(2026, 12, 1)})

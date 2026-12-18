@@ -39,9 +39,10 @@ def classificar_grupo(vaga: Vaga, perfil: Perfil) -> Grupo:
     local_titulo = f"{vaga.local} {vaga.titulo}"
     tudo = f"{vaga.local} {vaga.descricao or ''}"
 
-    # "X only" no campo de local é restrição de país, salvo quando X inclui o Brasil
+    # "X only" / "must be based in X" é restrição de país, salvo quando o local inclui o Brasil.
+    # Vaga no Brasil nunca é descartada por essas frases ("must be located in Salvador").
     restrito = _algum(tudo, RESTRICOES) or contem_termo(vaga.local, "only")
-    if restrito and not _algum(tudo, EXCECOES_RESTRICAO):
+    if restrito and not eh_brasileira(vaga, perfil) and not _algum(vaga.local, EXCECOES_RESTRICAO):
         return Grupo.DESCARTAR
 
     remoto = vaga.modalidade == "remoto" or _algum(local_titulo, REMOTO)

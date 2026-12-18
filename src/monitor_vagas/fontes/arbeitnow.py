@@ -9,7 +9,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, html_para_texto, local_exterior, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, html_para_texto, local_exterior, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -43,7 +43,7 @@ class FonteArbeitnow:
             resposta = self.cliente.get(URL, params={"page": pagina})
             resposta.raise_for_status()
             corpo = resposta.json()
-            lote = [self._vaga(j) for j in corpo.get("data", []) if j.get("remote")]
+            lote = construir([j for j in corpo.get("data") or [] if j.get("remote")], self._vaga, self.nome)
             vagas += lote
             datas = [data_utc(j.get("created_at")) for j in corpo.get("data", [])]
             # a lista vem da mais nova para a mais antiga: para quando sair da janela

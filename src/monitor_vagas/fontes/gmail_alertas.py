@@ -10,12 +10,11 @@ import re
 from collections.abc import Callable
 from datetime import datetime
 from email.message import Message
-from email.utils import parsedate_to_datetime
 from urllib.parse import parse_qs, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
-from monitor_vagas.fontes._comum import dentro_da_janela, unicos
+from monitor_vagas.fontes._comum import construir, data_rfc2822, dentro_da_janela, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -79,7 +78,7 @@ def _fazer_parser(site: str, interpretar: Callable[[str], tuple[str, str] | None
         corpo = _html(msg)
         if not corpo:
             return []
-        data = parsedate_to_datetime(msg["Date"]) if msg["Date"] else None
+        data = data_rfc2822(msg["Date"])
         sopa = BeautifulSoup(corpo, "html.parser")
         id_de = lambda a: (interpretar(a["href"]) or (None,))[0]  # noqa: E731
         vistos: dict[str, Vaga] = {}
@@ -115,7 +114,7 @@ class FonteGmailAlertas:
         self.config = config
         self.usuario = usuario
         self.senha_app = senha_app
-        self.conectar = conectar or (lambda: imaplib.IMAP4_SSL("imap.gmail.com", 993))
+        self.conectar = conectar or (lambda: imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=60))
 
     def coletar(self, desde: datetime) -> list[Vaga]:
         conexao = self.conectar()
@@ -128,9 +127,9 @@ class FonteGmailAlertas:
                 _, dados = conexao.search(None, f'(FROM "{REMETENTES[site]}" SINCE {dia})')
                 for numero in (dados[0] or b"").split():
                     _, partes = conexao.fetch(numero, "(BODY.PEEK[])")
-                    for parte in partes:
-                        if isinstance(parte, tuple):
-                            vagas += PARSERS[site](email.message_from_bytes(parte[1]))
+                    mensagens = [email.message_from_bytes(p[1]) for p in partes if isinstance(p, tuple)]
+                    for lote in construir(mensagens, lambda m, s=site: PARSERS[s](m), f"gmail_{site}"):
+                        vagas += lote
         finally:
             try:
                 conexao.logout()

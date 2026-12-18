@@ -8,7 +8,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, html_para_texto, salario_de_campos, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, html_para_texto, salario_de_campos, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -49,5 +49,5 @@ class FonteAdzuna:
                           "results_per_page": 50, "sort_by": "date", "content-type": "application/json"}
                 resposta = self.cliente.get(f"{URL}{pais}/search/1", params=params)
                 resposta.raise_for_status()
-                vagas += [self._vaga(pais, j) for j in resposta.json().get("results") or []]
+                vagas += construir(resposta.json().get("results"), lambda j, p=pais: self._vaga(p, j), self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

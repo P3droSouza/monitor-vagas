@@ -7,7 +7,7 @@ from datetime import datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import data_utc, dentro_da_janela, local_exterior, salario_de_campos, unicos
+from monitor_vagas.fontes._comum import construir, data_utc, dentro_da_janela, local_exterior, salario_de_campos, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
@@ -54,5 +54,5 @@ class FonteJSearch:
             params = {"page": 1, "num_pages": 1, "date_posted": "3days", **consulta}
             resposta = self.cliente.get(URL, params=params, headers=cabecalhos)
             resposta.raise_for_status()
-            vagas += [self._vaga(j) for j in resposta.json().get("data") or []]
+            vagas += construir(resposta.json().get("data"), self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]

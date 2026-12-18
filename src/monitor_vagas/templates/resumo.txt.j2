@@ -24,6 +24,9 @@
 —
 Coletadas: {{ coletadas }} · Enviadas: {{ total }}{% if descartes %} · Descartadas: {{ descartes }}{% endif %}
 
+{% if fora %}
+{{ fora }} vagas com nota suficiente ficaram de fora (limite de {{ limite }} por e-mail).
+{% endif %}
 {% if falhas %}
 Fontes com problema: {{ falhas | join("; ") }}
 {% endif %}

@@ -20,6 +20,7 @@
   <hr style="margin-top: 28px;">
   <p style="color: #616e7c; font-size: 13px;">
     Coletadas: {{ coletadas }} · Enviadas: {{ total }}{% if descartes %} · Descartadas: {{ descartes }}{% endif %}
+    {% if fora %}<br>{{ fora }} vagas com nota suficiente ficaram de fora (limite de {{ limite }} por e-mail).{% endif %}
     {% if falhas %}<br>Fontes com problema: {{ falhas | join("; ") }}{% endif %}
   </p>
 </body>

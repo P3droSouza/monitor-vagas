@@ -5,23 +5,16 @@ A API pede o IP e o navegador do usuário final; como o e-mail é pessoal, manda
 """
 
 from datetime import datetime
-from email.utils import parsedate_to_datetime
 
 import httpx
 
-from monitor_vagas.fontes._comum import USER_AGENT, dentro_da_janela, html_para_texto, salario_de_campos, unicos
+from monitor_vagas.fontes._comum import data_rfc2822, construir, USER_AGENT, dentro_da_janela, html_para_texto, salario_de_campos, unicos
 from monitor_vagas.modelos import Vaga
 from monitor_vagas.perfil import ConfigFonte
 
 URL = "https://search.api.careerjet.net/v4/query"
 PERIODO = {"Y": "annual", "M": "monthly", "H": "hourly"}
 
-
-def _data(valor: str | None):
-    try:
-        return parsedate_to_datetime(valor) if valor else None
-    except (TypeError, ValueError):
-        return None
 
 
 class FonteCareerjet:
@@ -44,7 +37,7 @@ class FonteCareerjet:
                                       PERIODO.get(j.get("salary_type") or "", "")),
             descricao=html_para_texto(j.get("description")),
             links=[j["url"]],
-            publicada_em=_data(j.get("date")),
+            publicada_em=data_rfc2822(j.get("date")),
         )
 
     def coletar(self, desde: datetime) -> list[Vaga]:
@@ -55,5 +48,5 @@ class FonteCareerjet:
                       "pagesize": 50, "user_ip": "127.0.0.1", "user_agent": USER_AGENT}
             resposta = self.cliente.get(URL, params=params, auth=(self.chave, ""))
             resposta.raise_for_status()
-            vagas += [self._vaga(j) for j in resposta.json().get("jobs") or []]
+            vagas += construir(resposta.json().get("jobs"), self._vaga, self.nome)
         return [v for v in unicos(vagas) if dentro_da_janela(v, desde)]
